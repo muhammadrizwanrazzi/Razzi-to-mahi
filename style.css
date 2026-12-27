@@ -1,0 +1,537 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+:root {
+  --bg: #100c20;
+  --bg-light: #191229;
+  --pink: #f2a9cb;
+  --pink-light: #ffd6e8;
+  --text: #fff4fa;
+  --muted: #ddc9d8;
+  --card: rgba(255, 255, 255, 0.07);
+  --border: rgba(242, 169, 203, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%, #392044 0%, transparent 48%),
+    linear-gradient(160deg, var(--bg-light), var(--bg));
+  font-family: "Amiri", serif;
+  font-size: 18px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 55px 20px 70px;
+  animation: pageAppear 0.55s ease both;
+}
+
+.page[hidden] {
+  display: none !important;
+}
+
+/* ہوم صفحہ */
+
+.home {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  padding: 45px 20px;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 720px);
+  padding: 30px 0;
+}
+
+.small-title {
+  margin: 0 0 10px;
+  color: var(--pink);
+  font-family: "Playfair Display", serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  line-height: 1.7;
+}
+
+.main-title {
+  margin: 5px 0 0;
+  color: var(--text);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 10vw, 72px);
+  line-height: 1.08;
+}
+
+.main-title span {
+  display: block;
+  color: var(--pink);
+}
+
+.heart {
+  margin: 8px 0;
+  color: var(--pink-light);
+  font-size: 42px;
+  line-height: 1.3;
+  animation: heartBeat 2s ease-in-out infinite;
+}
+
+.intro {
+  max-width: 520px;
+  margin: 15px auto 22px;
+  color: var(--muted);
+  font-size: 21px;
+}
+
+.hero-photo {
+  width: 170px;
+  height: 170px;
+  margin: 22px auto;
+  overflow: hidden;
+  border: 3px solid rgba(255, 214, 232, 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(242, 169, 203, 0.28);
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bottom-note {
+  margin: 30px 0 0;
+  color: rgba(255, 214, 232, 0.68);
+  font-family: "Playfair Display", serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* بٹن */
+
+.enter-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 8px;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 214, 232, 0.55);
+  border-radius: 999px;
+  color: #2b1327;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  box-shadow: 0 7px 24px rgba(242, 169, 203, 0.16);
+  font-size: 17px;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.enter-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 30px rgba(242, 169, 203, 0.3);
+  filter: brightness(1.06);
+}
+
+.enter-btn:active {
+  transform: scale(0.97);
+}
+
+.enter-btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.home-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 12px;
+}
+
+/* گیلری اور غزل */
+
+.gallery-section,
+.poetry-section,
+.story-page {
+  position: relative;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+}
+
+.page h2 {
+  margin: 5px 0 12px;
+  color: var(--pink-light);
+  font-size: clamp(30px, 7vw, 44px);
+  line-height: 1.4;
+}
+
+.gallery-intro {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  width: min(100%, 900px);
+  margin: 28px auto;
+}
+
+.gallery-card {
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(242, 169, 203, 0.16);
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.gallery-card p {
+  margin: 10px 3px 5px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.poetry-card,
+.message-card {
+  width: min(100%, 700px);
+  margin: 25px auto;
+  padding: 24px clamp(17px, 5vw, 38px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.poetry-card p {
+  margin: 0;
+  padding: 17px 0;
+  color: var(--text);
+  font-size: clamp(19px, 4vw, 23px);
+  line-height: 2;
+}
+
+.poetry-card p + p {
+  border-top: 1px solid rgba(242, 169, 203, 0.14);
+}
+
+.poetry-signature {
+  margin: 22px 0;
+  color: var(--pink-light);
+  font-size: 20px;
+}
+
+/* رضی کے پیغامات اور آخری صفحہ */
+
+.message-card {
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 2.1;
+  text-align: right;
+}
+
+.message-card p {
+  margin: 0 0 18px;
+}
+
+.message-card p:last-child {
+  margin-bottom: 0;
+}
+
+.message-card .signature {
+  color: var(--pink-light);
+  text-align: left;
+}
+
+.whatsapp-btn {
+  display: flex;
+  width: fit-content;
+  margin: 24px auto 5px;
+  text-align: center;
+}
+
+/* پس منظر کی سجاوٹ */
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, white 70%, transparent),
+    radial-gradient(1px 1px at 76% 18%, white 70%, transparent),
+    radial-gradient(2px 2px at 88% 62%, white 70%, transparent),
+    radial-gradient(1px 1px at 23% 76%, white 70%, transparent),
+    radial-gradient(1px 1px at 61% 88%, white 70%, transparent);
+  background-size: 250px 250px;
+}
+
+.glow {
+  position: absolute;
+  z-index: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(180, 91, 165, 0.15);
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.glow-one {
+  top: 8%;
+  left: -110px;
+}
+
+.glow-two {
+  right: -110px;
+  bottom: 5%;
+  background: rgba(242, 169, 203, 0.12);
+}
+
+/* چھوٹی اسکرینیں */
+
+@media (max-width: 380px) {
+  body {
+    font-size: 16px;
+  }
+
+  .page {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .gallery-grid {
+    gap: 10px;
+  }
+
+  .gallery-card {
+    padding: 6px;
+  }
+
+  .gallery-card p {
+    font-size: 13px;
+  }
+
+  .enter-btn {
+    padding: 9px 16px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .home-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-photo {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* حرکت کم رکھنے کی ترجیح کا احترام */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes pageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* پہلی ملاقات کا میوزیم */
+
+.museum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 900px);
+  margin: 30px auto;
+}
+
+.museum-card {
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+    var(--card);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.museum-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 214, 232, 0.5);
+  box-shadow: 0 14px 32px rgba(242, 169, 203, 0.15);
+}
+
+.memory-reveal {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px solid rgba(255, 214, 232, 0.3);
+  border-radius: 14px;
+  color: var(--pink-light);
+  background: rgba(16, 12, 32, 0.55);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.7;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.memory-reveal:hover,
+.memory-reveal[aria-expanded="true"] {
+  color: #2b1327;
+  border-color: var(--pink-light);
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+}
+
+.memory-reveal:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.memory-content {
+  padding-top: 12px;
+  animation: pageAppear 0.4s ease both;
+}
+
+.memory-content[hidden] {
+  display: none !important;
+}
+
+.memory-content img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  border: 1px solid rgba(255, 214, 232, 0.22);
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.memory-content p {
+  margin: 12px 4px 5px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+@media (max-width: 520px) {
+  .museum-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .museum-card {
+    padding: 9px;
+  }
+
+  .memory-content img {
+    aspect-ratio: 1 / 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-card,
+  .memory-reveal {
+    transition-duration: 0.01ms !important;
+  }
+}

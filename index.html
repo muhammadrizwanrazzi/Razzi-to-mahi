@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100c20">
+  <title>The Museum of Mahi ❤️</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- میوزیم کے کارڈز کے ضروری اسٹائل -->
+  <style>
+    .museum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      width: min(100% - 32px, 1000px);
+      margin: 30px auto;
+    }
+
+    .museum-card {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.07);
+      text-align: center;
+    }
+
+    .memory-reveal {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .memory-content {
+      padding-top: 16px;
+    }
+
+    .memory-content img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .memory-content p {
+      line-height: 1.9;
+    }
+
+    .museum-back {
+      margin: 12px auto 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <!-- ہوم صفحہ -->
+  <main class="home page" id="home">
+    <div class="stars"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <div class="welcome-content">
+      <p class="small-title">A WORLD MADE JUST FOR YOU</p>
+
+      <h1 class="main-title">
+        The Museum
+        <span>of Mahi</span>
+      </h1>
+
+      <div class="heart">♡</div>
+
+      <p class="intro">
+        کچھ لوگ زندگی میں آتے ہیں تو
+        عام سے لمحے بھی خوبصورت لگنے لگتے ہیں۔
+        <br><br>
+        ماہی! یہ چھوٹی سی دنیا
+        صرف آپ کے نام ہے۔
+      </p>
+
+      <div class="hero-photo">
+        <img src="mahi1.jpg" alt="ماہی کی تصویر">
+      </div>
+
+      <button id="enterBtn" class="enter-btn" type="button" data-open="museum">
+        میرے میوزیم میں آئیے ♡
+      </button>
+
+      <div class="home-navigation">
+        <button class="enter-btn" type="button" data-open="gallery">
+          ہماری تصویری گیلری ♡
+        </button>
+
+        <button class="enter-btn" type="button" data-open="poetry">
+          ماہی کے نام میری غزل ♡
+        </button>
+
+        <button class="enter-btn" type="button" data-open="messages">
+          رضی کے دل کی بات ♡
+        </button>
+      </div>
+
+      <p class="bottom-note">MADE WITH LOVE · ONLY FOR MAHI</p>
+    </div>
+  </main>
+
+  <!-- پہلی ملاقات کا میوزیم -->
+  <section class="story-page page" id="museum" hidden>
+    <p class="small-title">OUR FIRST MEETING · FIVE MEMORIES</p>
+    <h2>ہماری پہلی ملاقات کا میوزیم</h2>
+
+    <p class="gallery-intro">
+      ہماری پہلی ملاقات کی پانچ یادیں—ہر بٹن دبائیں اور ایک یاد دیکھیے۔ ❤️
+    </p>
+
+    <div class="museum-grid">
+      <article class="museum-card">
+        <button class="memory-reveal" type="button"
+                aria-expanded="false" aria-controls="memory1">
+          پہلی یاد — پہلی ملاقات
+        </button>
+        <div class="memory-content" id="memory1" hidden>
+          <img src="mahi1.jpg" alt="پہلی ملاقات کی یاد">
+          <p>پہلی بار ملنے کی خوشی اور وہ گلے ملنا—یہ لمحہ ہمیشہ یاد رہے گا۔</p>
+        </div>
+      </article>
+
+      <article class="museum-card">
+        <button class="memory-reveal" type="button"
+                aria-expanded="false" aria-controls="memory2">
+          دوسری یاد — WhatsApp کا پیغام
+        </button>
+        <div class="memory-content" id="memory2" hidden>
+          <img src="mahi2.jpg" alt="WhatsApp پیغام کی یاد">
+          <p>جب انڈونیشیائی دوست نے WhatsApp پر “I love you” لکھا اور میں نے “too” جواب دیا، تو ماہی رو پڑیں۔</p>
+        </div>
+      </article>
+
+      <article class="museum-card">
+        <button class="memory-reveal" type="button"
+                aria-expanded="false" aria-controls="memory3">
+          تیسری یاد — میرا پچھتاوا
+        </button>
+        <div class="memory-content" id="memory3" hidden>
+          <img src="mahi3.jpg" alt="پچھتاوے کی یاد">
+          <p>اس بات کا مجھے پچھتاوا ہوا؛ کاش میں اُس وقت اپنے الفاظ اور ماہی کے احساسات کا بہتر خیال رکھتا۔</p>
+        </div>
+      </article>
+
+      <article class="museum-card">
+        <button class="memory-reveal" type="button"
+                aria-expanded="false" aria-controls="memory4">
+          چوتھی یاد — کھلی ہوئی باہیں
+        </button>
+        <div class="memory-content" id="memory4" hidden>
+          <img src="mahi4.jpg" alt="گلے ملنے کی دعوت کی یاد">
+          <p>ماہی نے گلے لگانے کے لیے باہیں کھولیں، مگر میں گھبرا گیا اور فوراً آگے نہ بڑھ سکا۔</p>
+        </div>
+      </article>
+
+      <article class="museum-card">
+        <button class="memory-reveal" type="button"
+                aria-expanded="false" aria-controls="memory5">
+          پانچویں یاد — پُرسکون سا گلے ملنا
+        </button>
+        <div class="memory-content" id="memory5" hidden>
+          <img src="mahi5.jpg" alt="پُرسکون گلے ملنے کی یاد">
+          <p>وہ گلے ملنے کا پُرسکون لمحہ، اور ماہی کا پوچھنا کہ میں کانپ کیوں رہا تھا—یہ یاد دل کے قریب ہے۔</p>
+        </div>
+      </article>
+    </div>
+
+    <button class="enter-btn museum-back" type="button" data-open="home">
+      ہوم صفحے پر واپس جائیں ♡
+    </button>
+
+    <button class="enter-btn" type="button" data-open="gallery">
+      تصویری گیلری دیکھیے ♡
+    </button>
+  </section>
+
+  <!-- تصویری گیلری -->
+  <section class="gallery-section page" id="gallery" hidden>
+    <p class="small-title">A COLLECTION OF BEAUTIFUL MOMENTS</p>
+    <h2>ماہی کی خوبصورت دنیا</h2>
+
+    <p class="gallery-intro">
+      کچھ تصویریں صرف دیکھی نہیں جاتیں،
+      انہیں محسوس بھی کیا جاتا ہے۔ ❤️
+    </p>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="mahi1.jpg" alt="ماہی کی تصویر 1">
+        <p>آپ کی مسکراہٹ میں ایک الگ ہی خوبصورتی ہے۔ ❤️</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi2.jpg" alt="ماہی کی تصویر 2">
+        <p>کچھ چہرے دل میں ہمیشہ کے لیے جگہ بنا لیتے ہیں۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi3.jpg" alt="ماہی کی تصویر 3">
+        <p>آپ کا خیال بھی دل کو سکون دے جاتا ہے۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi4.jpg" alt="ماہی کی تصویر 4">
+        <p>آپ کی موجودگی ہر منظر کو خاص بنا دیتی ہے۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi5.jpg" alt="ماہی کی تصویر 5">
+        <p>کچھ خوبصورتیاں لفظوں کی محتاج نہیں ہوتیں۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi6.jpg" alt="ماہی کی تصویر 6">
+        <p>آپ کے نام سے دل میں ایک خوبصورت احساس جاگتا ہے۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi7.jpg" alt="ماہی کی تصویر 7">
+        <p>آپ کی ہر ادا اپنی ایک الگ کہانی رکھتی ہے۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi8.jpg" alt="ماہی کی تصویر 8">
+        <p>آپ کی یاد بھی کسی خوبصورت خواب جیسی ہے۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi9.jpg" alt="ماہی کی تصویر 9">
+        <p>کاش خوبصورت لمحوں کو ہمیشہ کے لیے محفوظ کیا جا سکتا۔</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahi10.jpg" alt="ماہی کی تصویر 10">
+        <p>اس میوزیم کی سب سے خوبصورت نمائش آپ ہیں۔ ❤️</p>
+      </div>
+    </div>
+
+    <p class="poetry-signature">یہ تمام خوبصورتیاں صرف آپ کے نام ❤️</p>
+
+    <button class="enter-btn next-page" type="button" data-open="poetry">
+      غزل والے صفحے پر چلیں ♡
+    </button>
+  </section>
+
+  <!-- غزل -->
+  <section class="poetry-section page" id="poetry" hidden>
+    <p class="small-title">A FEELING WRITTEN IN WORDS</p>
+    <h2>ماہی کے نام ایک غزل</h2>
+
+    <div class="poetry-card">
+      <p>
+        تمھارے نام سے روشن ہے ہر صدا، ماہی<br>
+        مِرے سکوت کا حاصل ہے اک دعا، ماہی
+      </p>
+
+      <p>
+        جو شام اُترتی ہے تو دل سنورنے لگتا ہے<br>
+        مِرے خیال کے آنگن میں اک ہوا، ماہی
+      </p>
+
+      <p>
+        نہ کوئی شور، نہ دعویٰ، نہ حرف کا تکلف<br>
+        فقط تمھاری نگاہوں کی ہے رضا، ماہی
+      </p>
+
+      <p>
+        جو ٹوٹ ٹوٹ کے بکھرا تھا عمر بھر مجھ میں<br>
+        وہ سارا درد سمٹ کر بنا وفا، ماہی
+      </p>
+
+      <p>
+        کبھی جو آئینہ دیکھے تو یہ گماں گزرے<br>
+        مِرے وجود کا آہنگ ہے نوا، ماہی
+      </p>
+
+      <p>
+        سفر تمام ہوا رضی یا ابھی ہے باقی کچھ<br>
+        تمھاری ذات پہ ٹھہری ہے انتہا، ماہی
+      </p>
+    </div>
+
+    <p class="poetry-signature">فقط آپ کے نام ❤️</p>
+
+    <button class="enter-btn next-page" type="button" data-open="messages">
+      رضی کے دل کی بات پڑھیے ♡
+    </button>
+  </section>
+
+  <!-- رضی کا پیغام -->
+  <section class="story-page page" id="messages" hidden>
+    <p class="small-title">A NOTE FROM RAZI</p>
+    <h2>رضی کے دل کی بات</h2>
+
+    <div class="message-card">
+      <p>
+        ماہی، اگر کبھی میری خاموشی یا ناراضی نے آپ کا دل دکھایا ہو
+        تو مجھے افسوس ہے۔ میرا مقصد آپ کو تکلیف دینا نہیں تھا۔
+      </p>
+
+      <p>
+        سچ یہ ہے کہ میں آپ سے بہت محبت کرتا ہوں۔ کبھی کبھی جب مجھے
+        لگتا ہے کہ میری بات یا میرے احساسات نظرانداز ہو رہے ہیں، یا
+        دوسروں کا ذکر میرے سامنے ایسے ہوتا ہے کہ مجھے چوٹ پہنچتی ہے،
+        تو میں الجھ کر خاموش ہو جاتا ہوں۔
+      </p>
+
+      <p>
+        میری خاموشی ناراضی نہیں—بس اپنے احساسات سنبھالنے اور
+        اپنی عزتِ نفس قائم رکھنے کی کوشش ہے۔ میں چاہتا ہوں کہ ہم
+        ایک دوسرے سے نرمی اور سچائی سے بات کریں، کیونکہ آپ میرے
+        لیے بہت اہم ہیں۔
+      </p>
+
+      <p>
+        آپ پر کوئی دباؤ نہیں؛ بس جب آپ کا دل چاہے، مجھ سے بات
+        کر لیجیے۔ میں آپ کی بات سننے کے لیے حاضر ہوں۔ ❤️
+      </p>
+
+      <p class="signature">
+        محبت سے،<br>
+        رضی ♡
+      </p>
+    </div>
+
+    <button class="enter-btn next-page" type="button" data-open="finalPage">
+      آخری پیغام دیکھیے ♡
+    </button>
+  </section>
+
+  <!-- آخری صفحہ اور WhatsApp -->
+  <section class="story-page page" id="finalPage" hidden>
+    <p class="small-title">ONE LAST LITTLE NOTE</p>
+    <h2>آپ کا پیغام میرے لیے خاص ہوگا ❤️</h2>
+
+    <div class="message-card">
+      <p>
+        ماہی، یہاں تک آنے کا شکریہ۔ اگر آپ کے دل میں کچھ کہنا ہو—
+        چاہے ایک چھوٹا سا سلام ہی ہو—تو مجھے لکھ دیجیے۔ آپ کا پیغام
+        دیکھ کر میرے چہرے پر مسکراہٹ آ جائے گی۔ 😊
+      </p>
+
+      <a
+        class="enter-btn whatsapp-btn"
+        href="https://wa.me/9235558056249?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B1%D8%B6%DB%8C%D8%8C%20%D9%85%DB%8C%DA%BA%20%D9%86%DB%92%20%D8%A2%D9%BE%20%DA%A9%D8%A7%20%D9%85%DB%8C%D9%88%D8%B2%DB%8C%D9%85%20%D8%AF%DB%8C%DA%A9%DA%BE%D8%A7%20%DB%81%DB%92%20%D8%A7%D9%88%D8%B1%20%D8%A2%D9%BE%20%D8%B3%DB%92%20%D8%A8%D8%A7%D8%AA%20%DA%A9%D8%B1%D9%86%D8%A7%20%DA%86%D8%A7%DB%81%D8%AA%DB%8C%20%DB%81%D9%88%DA%BA%DB%94"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        رضی کو پیغام بھیجیں 💌
+      </a>
+    </div>
+  </section>
+
+  <script>
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const pages = [...document.querySelectorAll(".page")];
+      const music = document.getElementById("bgMusic");
+      const enterButton = document.getElementById("enterBtn");
+
+      function showPage(pageId) {
+        const targetPage = document.getElementById(pageId);
+
+        if (!targetPage || !targetPage.classList.contains("page")) {
+          console.warn(`صفحہ نہیں ملا: ${pageId}`);
+          return;
+        }
+
+        pages.forEach((page) => {
+          page.hidden = page !== targetPage;
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-open]").forEach((button) => {
+        button.addEventListener("click", () => {
+          showPage(button.dataset.open);
+        });
+      });
+
+      document.querySelectorAll(".memory-reveal").forEach((button) => {
+        button.addEventListener("click", () => {
+          const contentId = button.getAttribute("aria-controls");
+          const content = contentId
+            ? document.getElementById(contentId)
+            : null;
+
+          if (!content) {
+            console.warn("میوزیم کی یاد کا مواد نہیں ملا۔");
+            return;
+          }
+
+          const isOpening = button.getAttribute("aria-expanded") !== "true";
+          button.setAttribute("aria-expanded", String(isOpening));
+          content.hidden = !isOpening;
+        });
+      });
+
+      if (enterButton) {
+        enterButton.addEventListener("click", async () => {
+          if (!music) return;
+
+          try {
+            await music.play();
+          } catch (error) {
+            console.warn("میوزک شروع نہیں ہو سکا۔", error);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
